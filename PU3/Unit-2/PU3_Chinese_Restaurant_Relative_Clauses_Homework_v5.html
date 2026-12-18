@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Chinese Restaurant • Relative Clauses Homework</title>
+<style>
+:root{--ink:#293251;--pink:#ff6798;--blue:#447ce7;--violet:#7660cf;--gold:#ffbf55;--teal:#24aa94;--cream:#fffdf8;--line:#e7eaf3;--ok:#148466;--warn:#bb5b44}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 0% 5%,#fee9da,transparent 40%),radial-gradient(ellipse at 100% 12%,#e8e4ff,transparent 35%),#faf9ff;color:var(--ink);font:16px/1.5 "Trebuchet MS",Arial,sans-serif}
+header{background:linear-gradient(115deg,#a42444,#d54e63 62%,#ff9a6a);color:#fff;padding:40px 18px 51px;position:relative;overflow:hidden}
+header:before{content:"🏮";font-size:106px;position:absolute;right:3%;top:6px;opacity:.35;transform:rotate(-15deg)}
+header:after{content:"✦ ✦ ✦";font-size:28px;position:absolute;bottom:5px;right:16%;opacity:.4}
+.wrap{max-width:990px;margin:auto;padding:0 18px}
+header .wrap{position:relative;z-index:1}
+.kicker{font-size:13px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#ffe6aa}
+h1{font-size:clamp(32px,6vw,55px);line-height:1.07;margin:4px 0 10px}
+.subtitle{font-size:18px;margin:0;max-width:710px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.pills span{background:#ffffff30;border:1px solid #ffffff80;border-radius:30px;font-size:13px;font-weight:bold;padding:6px 13px}
+main{margin-top:-22px;position:relative;padding-bottom:48px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;margin:0 0 18px;box-shadow:0 10px 24px #545b9415}
+.name-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+label{font-weight:800}
+.name-input{display:block;width:100%;border:2px solid #d9dded;padding:12px 14px;border-radius:11px;margin-top:6px;background:#fff;font:inherit;outline:none}
+.name-input:focus,select:focus,textarea:focus{outline:3px solid #bfb5ff88;border-color:#8171d3}
+.mini{font-size:13px;color:#757d94}
+.progressline{height:10px;background:#eff0f8;border-radius:12px;overflow:hidden;margin-top:12px}
+.progressline>div{height:100%;background:linear-gradient(90deg,#47c9a5,#7060d0);width:0%;transition:width .2s}
+.heading{display:flex;gap:12px;align-items:center}
+.number{border-radius:14px;background:#f2eefe;display:grid;place-items:center;width:47px;height:47px;flex-shrink:0;font-size:24px;font-weight:900;color:#6653b9}
+h2{margin:0;font-size:25px;line-height:1.25}
+.instruction{color:#65708d;margin:8px 0 19px}
+.category-key{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:19px}
+.key{border-radius:999px;padding:8px 12px;font-weight:900;font-size:14px}
+.key.who{background:#ffdfeb;color:#a32a62}.key.which{background:#e5e6ff;color:#5b4db8}.key.where{background:#d9f7ef;color:#11765d}.key.when{background:#fff0c9;color:#956000}
+.sort-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.sort-card{background:#fdfdff;border:1px solid #e5e8f1;border-radius:15px;padding:14px;min-width:0}
+.sort-icon{font-size:37px;line-height:1.1;margin-bottom:7px}
+.sort-title{font-weight:900;margin-bottom:9px;min-height:48px;display:flex;align-items:center}
+select{padding:10px 11px;width:100%;border:2px solid #d8dcec;border-radius:10px;font:inherit;color:var(--ink);background:white}
+select.good,textarea.good{border-color:#26b193;background:#f2fffb}
+select.bad,textarea.bad{border-color:#ec8b98;background:#fff8fa}
+.feedback{font-size:12px;min-height:19px;margin-top:5px;font-weight:900}
+.feedback.good{color:#128466}.feedback.bad{color:#bb5362}
+.model{background:#fff9df;border:1px solid #ffe5a6;border-radius:13px;padding:13px 15px;margin-bottom:15px}
+.model strong{color:#965d1b}
+.match-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}.match-option{background:#fff8eb;border:1px solid #f5dfb3;border-radius:10px;padding:10px 12px;font-size:14px}.match-option b{color:#a64e2b}.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.match-card{border:1px solid #e5e8f2;border-radius:14px;background:#fcfbff;padding:14px}.match-prompt{font-weight:900;min-height:61px;margin-bottom:10px}.match-card select{font-size:14px}.write-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.write-card{border:1px solid #e5e9f5;border-radius:16px;overflow:hidden;background:#fcfcff}
+.write-top{display:flex;align-items:center;gap:13px;background:linear-gradient(90deg,#f0edff,#fff);padding:13px 15px}
+.write-icon{display:grid;place-items:center;border-radius:15px;width:57px;height:57px;background:#fff;font-size:37px;flex-shrink:0}
+.write-title{font-size:17px;font-weight:900}
+.write-cat{font-size:12px;color:#80819c;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.write-bottom{padding:12px}
+textarea{display:block;width:100%;min-height:94px;resize:vertical;border:2px solid #dce0ee;border-radius:11px;font:inherit;color:var(--ink);padding:11px;outline:none}
+.note{border-left:4px solid #b3a9e6;padding:7px 12px;color:#636a85;font-size:13px;background:#f7f5fe;border-radius:0 8px 8px 0;margin-top:16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+button{font:900 15px "Trebuchet MS",Arial,sans-serif;border:0;border-radius:12px;padding:14px 18px;cursor:pointer;color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+.check{background:#6a54d1}.send{background:#1a9d8a}.save{background:#d85e88}.clear{background:#8792ac}
+.score{font-size:19px;font-weight:900;margin-top:18px;min-height:28px}
+.status{white-space:pre-line;color:#536179;padding:13px 14px;border-radius:11px;background:#f4f5fa;border:1px solid #e7e9f5;margin-top:11px}
+.status.ok{background:#ebfff7;border-color:#b6ead7;color:#156b55}
+.status.error{background:#fff3f5;border-color:#ffd2db;color:#a23d57}
+footer{text-align:center;padding:4px 20px 30px;color:#8a87a0;font-size:13px}
+@media(max-width:730px){.match-grid,.match-bank{grid-template-columns:1fr}.sort-grid{grid-template-columns:repeat(2,1fr)}.write-grid{grid-template-columns:1fr}.name-row{grid-template-columns:1fr}.panel{padding:18px}}
+@media(max-width:410px){.sort-grid{grid-template-columns:1fr 1fr}.sort-card{padding:10px}.sort-title{font-size:14px;min-height:60px}.category-key{gap:6px}.key{font-size:12px;padding:7px 9px}}
+
+/* Visual, accessible matching board */
+.matching-workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.matching-workspace .match-grid,.match-choices{display:flex;flex-direction:column;gap:9px}
+.matching-workspace .match-card{padding:8px;background:#fff;border:1px solid #e8e0f3;border-radius:13px}
+.match-pick,.match-choice{width:100%;text-align:left;color:var(--ink);background:#f8f5ff;border:2px solid #e0d9f4;border-radius:11px;padding:12px;min-height:72px;font:800 14px/1.45 'Trebuchet MS',Arial,sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center}
+.match-pick.active{background:#ece5ff;border-color:#785bd1;box-shadow:0 0 0 3px #785bd122}
+.match-pick.assigned{border-color:#a8dace}
+.match-pick.good{border-color:#23aa87;background:#f1fff9}
+.match-pick.bad{border-color:#ec8b98;background:#fff6f8}
+.match-choice{background:#fff9ee;border-color:#f3e0b9;font-weight:700}
+.match-choice.assigned{background:#ebfbf5;border-color:#75c5a9}
+.match-choice:hover,.match-pick:hover{filter:brightness(.98)}
+.match-number{flex:none;width:26px;height:26px;background:#e6dfff;color:#6952c0;border-radius:8px;display:grid;place-items:center}
+.matched-answer{min-height:22px;padding:5px 7px 0 38px;font-size:12px;color:#647386;font-weight:700}
+.match-card .feedback{min-height:0;padding-left:38px}
+@media(max-width:640px){.matching-workspace{grid-template-columns:1fr}.match-pick,.match-choice{min-height:50px}.matching-workspace .match-grid{order:1}.match-choices{order:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">🏮 Power Up 3 · Grammar Mission</div>
+<h1>Welcome to the<br>Chinese Restaurant! 🥢</h1>
+<p class="subtitle">Sort the words, complete the descriptions, and create sentences of your own!</p>
+<div class="pills"><span>🔎 WHO · WHICH · WHERE · WHEN</span><span>🧩 3 activities</span><span>✍️ Your own sentences</span></div>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<div class="name-row">
+<div><label for="student">Your name</label><input id="student" class="name-input" placeholder="Write your first and last name" autocomplete="name"></div>
+<div class="mini" id="progress-label">0 of 24 answers completed</div>
+</div><div class="progressline"><div id="progressbar"></div></div>
+</section>
+<section class="panel" id="activity1">
+<div class="heading"><span class="number">1</span><h2>Find My Group! 🧩</h2></div>
+<p class="instruction">Look at the 12 words. Is each one a person, a thing, a place or a time? Choose <b>who, which, where</b> or <b>when</b>.</p>
+<div class="category-key"><span class="key who">👩 People → WHO</span><span class="key which">🍜 Things → WHICH</span><span class="key where">🏠 Places → WHERE</span><span class="key when">🕒 Times → WHEN</span></div>
+<div class="sort-grid" id="sort-grid"></div>
+</section>
+<section class="panel" id="activity2">
+<div class="heading"><span class="number">2</span><h2>Finish the Descriptions! 🥢</h2></div>
+<p class="instruction">Match each beginning with the correct ending. <b>Click a beginning on the left, then click its ending on the right.</b> All eight endings are visible. To change a match, select a beginning again.</p>
+<div class="matching-workspace"><div class="match-grid" id="match-grid"></div><div class="match-choices" id="match-choices"></div></div>
+</section>
+<section class="panel" id="activity3">
+<div class="heading"><span class="number">3</span><h2>Your Turn! ✍️</h2></div>
+<p class="instruction">Now write <b>four sentences of your own</b>. Choose any people, things, places or times you like — from the Chinese restaurant or from your life. Use <b>who, which, where</b> and <b>when</b> once each. No word bank this time!</p>
+<div class="write-grid" id="write-grid"></div>
+<div class="note">👩‍🏫 This task is <b>not marked by the computer</b>. Your teacher will read your sentences and check your ideas and grammar.</div>
+</section>
+<section class="panel">
+<div class="heading"><span class="number">🏆</span><h2>Ready to Finish?</h2></div>
+<p class="instruction">Check your answers, then send the homework. You can also download a backup file with all your answers.</p>
+<div class="controls">
+<button class="check" id="check">✅ CHECK YOUR ANSWERS</button>
+<button class="send" id="submit">📤 SUBMIT HOMEWORK</button>
+<button class="save" id="save">💾 SAVE MY RESULTS</button>
+<button class="clear" id="reset">↻ START AGAIN</button>
+</div>
+<div class="score" id="score" aria-live="polite"></div>
+<div class="status" id="status" aria-live="polite">Your answers are saved in this browser as you work. If you cannot send the homework, download your results.</div>
+</section>
+</main><footer>🏮 Chinese Restaurant Grammar Mission · English Homework 🥢</footer>
+<script>
+'use strict';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbwDjDGnRNaa54PvDf0UDmfWJTG2H08RXNU5D__E9HoNPyQRW-mRxJHLrla8Jpj7RpA5nQ/exec';
+const SAVE_KEY='pu3_chinese_relative_homework_v4';
+const sortItems=[
+{id:'s1',icon:'👩‍🍳',label:'a chef',answer:'who'},
+{id:'s2',icon:'🍜',label:'noodles',answer:'which'},
+{id:'s3',icon:'🏮',label:'a restaurant',answer:'where'},
+{id:'s4',icon:'🕛',label:'lunchtime',answer:'when'},
+{id:'s5',icon:'🧑‍🍳',label:'a waiter',answer:'who'},
+{id:'s6',icon:'🥟',label:'dumplings',answer:'which'},
+{id:'s7',icon:'🍳',label:'a kitchen',answer:'where'},
+{id:'s8',icon:'🎉',label:'Chinese New Year',answer:'when'},
+{id:'s9',icon:'👧',label:'a customer',answer:'who'},
+{id:'s10',icon:'🫖',label:'a teapot',answer:'which'},
+{id:'s11',icon:'🪑',label:'a dining room',answer:'where'},
+{id:'s12',icon:'📅',label:'Friday',answer:'when'}
+];
+const matchItems=[
+{id:'m1',start:'A chef is a person who ...',answer:'A',end:'cooks meals in a restaurant.'},
+{id:'m2',start:'A customer is someone who ...',answer:'B',end:'orders food in a restaurant.'},
+{id:'m3',start:'Dumplings are food which ...',answer:'C',end:'can have meat or vegetables inside.'},
+{id:'m4',start:'A teapot is a thing which ...',answer:'D',end:'holds hot tea.'},
+{id:'m5',start:'A restaurant is a place where ...',answer:'E',end:'people go to eat meals.'},
+{id:'m6',start:'A kitchen is a room where ...',answer:'F',end:'chefs prepare food.'},
+{id:'m7',start:'Lunchtime is a time when ...',answer:'G',end:'people usually eat lunch.'},
+{id:'m8',start:'Chinese New Year is a festival when ...',answer:'H',end:'families celebrate together.'}
+];
+const writingItems=[
+{id:'w1',relative:'who',category:'Person',icon:'👩'},
+{id:'w2',relative:'which',category:'Thing',icon:'🥟'},
+{id:'w3',relative:'where',category:'Place',icon:'🏮'},
+{id:'w4',relative:'when',category:'Time',icon:'🕒'}
+];
+const $=id=>document.getElementById(id);
+function escapeHTML(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));}
+$('sort-grid').innerHTML=sortItems.map((x,i)=>`<div class="sort-card"><div class="sort-icon" aria-hidden="true">${x.icon}</div><div class="sort-title">${escapeHTML(x.label)}</div><select id="${x.id}" aria-label="Choose a relative word for ${escapeHTML(x.label)}"><option value="">Choose...</option><option value="who">who</option><option value="which">which</option><option value="where">where</option><option value="when">when</option></select><div class="feedback" id="f-${x.id}" aria-live="polite"></div></div>`).join('');
+// Visual matching: every phrase is visible, no dropdowns or letter codes.
+const visualOrder=['m5','m3','m8','m1','m7','m2','m6','m4'];
+let activeMatch=null;
+$('match-grid').innerHTML=matchItems.map((x,i)=>`<div class="match-card"><button type="button" class="match-pick" id="pick-${x.id}" data-match="${x.id}" aria-label="Choose beginning ${i+1}: ${escapeHTML(x.start)}"><span class="match-number">${i+1}</span><span>${escapeHTML(x.start)}</span></button><div class="matched-answer" id="answer-${x.id}" aria-live="polite">Choose an ending →</div><input type="hidden" id="${x.id}" value=""><div class="feedback" id="f-${x.id}" aria-live="polite"></div></div>`).join('');
+$('match-choices').innerHTML=visualOrder.map(id=>{
+  const x=matchItems.find(item=>item.id===id);
+  return `<button class="match-choice" type="button" data-ending="${x.id}" id="choice-${x.id}">${escapeHTML(x.end)}</button>`;
+}).join('');
+function updateMatchingVisuals(){
+  const assigned = new Set(matchItems.map(x=>$(x.id).value).filter(Boolean));
+  for(const item of matchItems){
+    const value=$(item.id).value;
+    const ending=matchItems.find(x=>x.id===value);
+    const pick=$('pick-'+item.id);
+    pick.classList.toggle('active',activeMatch===item.id);
+    pick.classList.toggle('assigned',!!value);
+    $('answer-'+item.id).textContent=ending?ending.end:'Choose an ending →';
+  }
+  for(const item of matchItems){
+    const choice=$('choice-'+item.id);
+    choice.classList.toggle('assigned',assigned.has(item.id));
+  }
+}
+$('match-grid').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-match]');if(!btn)return;
+  activeMatch=activeMatch===btn.dataset.match?null:btn.dataset.match;
+  updateMatchingVisuals();
+});
+$('match-choices').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-ending]');if(!btn)return;
+  if(!activeMatch){activeMatch=matchItems.find(x=>!$(x.id).value)?.id||matchItems[0].id;}
+  const picked=btn.dataset.ending;
+  // One-to-one matching: assigning an ending moves it from its previous beginning.
+  matchItems.forEach(x=>{if(x.id!==activeMatch && $(x.id).value===picked)$(x.id).value='';});
+  $(activeMatch).value=picked;
+  activeMatch=null;
+  updateMatchingVisuals();
+  saveLocal();clearFeedback();updateProgress();
+});
+$('write-grid').innerHTML=writingItems.map((x,i)=>`<div class="write-card"><div class="write-top"><div class="write-icon" aria-hidden="true">${x.icon}</div><div><div class="write-cat">Sentence ${i+1}</div><div class="write-title">Use <u>${x.relative}</u></div></div></div><div class="write-bottom"><label class="mini" for="${x.id}">Your own sentence:</label><textarea id="${x.id}" placeholder="Write anything you like..." aria-label="Write your own sentence using ${x.relative}"></textarea><div class="feedback" id="f-${x.id}" aria-live="polite"></div></div></div>`).join('');
+function getData(){
+  const sort=sortItems.map(x=>({...x,response:$(x.id).value,correct:$(x.id).value===x.answer}));
+  const match=matchItems.map(x=>({...x,response:matchItems.find(y=>y.id===$(x.id).value)?.end||'',selectedId:$(x.id).value,correct:$(x.id).value===x.id}));
+  const writing=writingItems.map(x=>({...x,response:$(x.id).value.trim()}));
+  return {name:$('student').value.trim(),sort,match,writing};
+}
+function updateProgress(){
+  const d=getData(),count=d.sort.filter(x=>x.response).length+d.match.filter(x=>x.response).length+d.writing.filter(x=>x.response).length;
+  $('progress-label').textContent=`${count} of 24 answers completed`;
+  $('progressbar').style.width=(count/24*100)+'%';
+}
+function setStatus(s,cls=''){$('status').textContent=s;$('status').className='status '+cls;}
+function clearFeedback(){
+  document.querySelectorAll('select,textarea,.match-pick').forEach(x=>x.classList.remove('good','bad'));
+  document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});
+  $('score').textContent='';
+}
+function checkAnswers(){
+ const d=getData();
+ let score=0;
+ for(const x of d.sort){
+   const el=$(x.id),fb=$('f-'+x.id);
+   el.classList.remove('good','bad');
+   const ok=!!x.response&&x.correct;
+   if(ok)score++;
+   el.classList.add(ok?'good':'bad');
+   fb.textContent=ok?'✓ Correct!':x.response?'✗ Try another word.':'Choose a word.';
+   fb.className='feedback '+(ok?'good':'bad');
+ }
+ let matched=0;
+ for(const x of d.match){
+   const el=$('pick-'+x.id),fb=$('f-'+x.id);
+   el.classList.remove('good','bad');
+   const ok=!!x.response&&x.correct;
+   if(ok)matched++;
+   el.classList.add(ok?'good':'bad');
+   fb.textContent=ok?'✓ Correct!':x.response?'✗ Try another ending.':'Choose an ending.';
+   fb.className='feedback '+(ok?'good':'bad');
+ }
+ for(const x of d.writing){
+   const fb=$('f-'+x.id);
+   fb.textContent=x.response?'Saved for teacher review.':'Write your sentence.';
+   fb.className='feedback';
+ }
+ $('score').textContent=`Activity 1: ${score}/12 · Activity 2: ${matched}/8 · Activity 3: teacher review`;
+ setStatus('You can correct Activities 1 and 2. Your teacher will check Activity 3.');
+ return {score,matched};
+}
+function payload(){
+ const d=getData(),score=d.sort.filter(x=>x.correct).length+d.match.filter(x=>x.correct).length;
+ return {
+   name:d.name,studentName:d.name,
+   homework:'PU3 · Chinese Restaurant · Defining Relative Clauses',
+   title:'Chinese Restaurant — WHO WHICH WHERE WHEN',
+   date:new Date().toISOString(),
+   score, total:20, percent:Math.round(score/20*100),
+   writingPendingTeacherReview:true,
+   writingReady:d.writing.filter(x=>!!x.response).length,
+   answers:[
+     ...d.sort.map(x=>({question:x.id,label:x.label,answer:x.response,correctAnswer:x.answer,isCorrect:x.correct})),
+     ...d.match.map(x=>({question:x.id,label:x.start,answer:x.response,correctAnswer:x.end,isCorrect:x.correct})),
+     ...d.writing.map(x=>({question:x.id,label:'Free writing with '+x.relative,answer:x.response,relativeWord:x.relative,needsTeacherReview:true}))
+   ],
+   results:[...d.sort.map(x=>({id:x.id,answer:x.response,correct:x.correct})),
+            ...d.match.map(x=>({id:x.id,answer:x.response,correct:x.correct})),
+            ...d.writing.map(x=>({id:x.id,answer:x.response,needsTeacherReview:true}))],
+   userAgent:'html-homework'
+ };
+}
+function saveLocal(){
+ try {
+   const d=getData();
+   localStorage.setItem(SAVE_KEY,JSON.stringify({name:d.name,sort:d.sort.map(x=>x.response),match:d.match.map(x=>x.selectedId),writing:d.writing.map(x=>x.response)}));
+ } catch(e) {}
+}
+function loadLocal(){
+ try {
+   const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+   const data=JSON.parse(raw);
+   $('student').value=data.name||'';
+   sortItems.forEach((x,i)=>{if(data.sort?.[i])$(x.id).value=data.sort[i]});
+   matchItems.forEach((x,i)=>{if(data.match?.[i] && matchItems.some(a=>a.id===data.match[i]))$(x.id).value=data.match[i]});
+   updateMatchingVisuals();
+   writingItems.forEach((x,i)=>{if(data.writing?.[i])$(x.id).value=data.writing[i]});
+ } catch(e) {}
+}
+function saveBackup(){
+ const d=payload();
+ const text=JSON.stringify({...d,backupType:'Homework backup',submissionVerified:false},null,2);
+ const file=new Blob([text],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(file),a=document.createElement('a');
+ const clean=(d.studentName||'student').replace(/[^a-z0-9а-яё_-]+/gi,'_').slice(0,45);
+ a.href=url;a.download=`Chinese_Restaurant_${clean}_answers.json`;
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ setStatus('💾 A backup file with your name and answers was downloaded. Keep it until your teacher confirms receipt.','ok');
+}
+function serverConfirms(raw){
+ if(raw==null)return false;
+ if(typeof raw==='string'){
+   const str=raw.trim();
+   try{return serverConfirms(JSON.parse(str));}
+   catch{return /^(ok|success|received|saved)$/i.test(str);}
+ }
+ if(typeof raw==='object'){
+   if(raw.success===true||raw.ok===true||raw.saved===true||raw.received===true)return true;
+   if(typeof raw.status==='string'&&/^(ok|success|received|saved)$/i.test(raw.status))return true;
+   if(raw.result&&typeof raw.result==='object')return serverConfirms(raw.result);
+ }
+ return false;
+}
+async function submit(){
+ const d=payload();
+ if(!d.studentName){setStatus('Please enter your name before submitting.','error');$('student').focus();return;}
+ if([...sortItems,...matchItems,...writingItems].some(x=>!$(x.id).value.trim())){setStatus('Please complete all 24 answers before submitting.','error');return;}
+ checkAnswers();
+ const btn=$('submit');btn.disabled=true;btn.textContent='📨 SENDING...';
+ setStatus('Sending your homework. A success message will appear only after the server confirms receipt.');
+ try{
+   const control=new AbortController();
+   const timeout=setTimeout(()=>control.abort(),16000);
+   let response;
+   try{response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:control.signal,redirect:'follow'});}
+   finally{clearTimeout(timeout);}
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const responseText=await response.text();
+   if(!serverConfirms(responseText))throw Error('The server did not provide verifiable confirmation.');
+   setStatus('✅ HOMEWORK RECEIVED! Your writing is ready for your teacher to review.','ok');
+ }catch(e){
+   setStatus('⚠️ Could not verify that the teacher received your homework. Please click SAVE MY RESULTS, keep the downloaded file and try again.\n'+String(e.message||e),'error');
+ }finally{btn.disabled=false;btn.textContent='📤 SUBMIT HOMEWORK';}
+}
+document.addEventListener('input',e=>{if(e.target.matches('input,textarea,select')){saveLocal();clearFeedback();updateProgress();}});
+document.addEventListener('change',e=>{if(e.target.matches('select')){saveLocal();clearFeedback();updateProgress();}});
+$('check').onclick=checkAnswers;
+$('submit').onclick=submit;
+$('save').onclick=saveBackup;
+$('reset').onclick=()=>{
+ if(!confirm('Clear your name and all answers?'))return;
+ [...sortItems,...matchItems,...writingItems].forEach(x=>$(x.id).value='');
+ activeMatch=null;updateMatchingVisuals();
+ $('student').value='';
+ try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+ clearFeedback();updateProgress();setStatus('Your answers were cleared.');
+};
+loadLocal();updateProgress();
+</script>
+</body></html>
